@@ -35,7 +35,7 @@
 #include "net/Socket.h"
 #include "event/EventManager.h"
 
-#define TCANETPP_VERSION_TS  "26.11"
-#define TCANETPP_VERSION     "1.7.2"
+#define TCANETPP_VERSION_TS  "26.12"
+#define TCANETPP_VERSION     "1.7.3"
 
 #endif //_TCANETPP_H_
