@@ -36,6 +36,6 @@
 #include "event/EventManager.h"
 
 #define TCANETPP_VERSION_TS  "26.12"
-#define TCANETPP_VERSION     "1.7.3"
+#define TCANETPP_VERSION     "1.7.4"
 
 #endif //_TCANETPP_H_
