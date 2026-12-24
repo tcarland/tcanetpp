@@ -6,7 +6,7 @@
   *
   * @section LICENSE
   *
-  * Copyright (c) 2002-2026 Timothy Charlton Arland <tcarland@gmail.com>
+  * Copyright (c) 2002-2027 Timothy Charlton Arland <tcarland@gmail.com>
   *
   * This file is part of tcanetpp.
   *

@@ -6,7 +6,7 @@
   *
   * @section LICENSE
   *
-  * Copyright (c) 2001-2026 Timothy Charlton Arland <tcarland@gmail.com>
+  * Copyright (c) 2001-2027 Timothy Charlton Arland <tcarland@gmail.com>
   *
   * This file is part of tcanetpp.
   *
@@ -35,7 +35,7 @@
 #include "net/Socket.h"
 #include "event/EventManager.h"
 
-#define TCANETPP_VERSION_TS  "26.12"
-#define TCANETPP_VERSION     "1.7.4"
+#define TCANETPP_VERSION_TS  "27.01"
+#define TCANETPP_VERSION     "1.7.5"
 
 #endif //_TCANETPP_H_
