@@ -3,7 +3,7 @@
   *
   * @section LICENSE
   *
-  * Copyright (c) 2001-2026 Timothy Charlton Arland <tcarland@gmail.com>
+  * Copyright (c) 2001-2027 Timothy Charlton Arland <tcarland@gmail.com>
   *
   * This file is part of tcanetpp.
   *
@@ -27,6 +27,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <sys/types.h>
 
 #if defined __GNUC__ && (__GNUC__ > 3 || (__GNUC__ == 3 && __GNUC_MINOR__ >= 1))
 # include <ext/stdio_filebuf.h>
@@ -53,13 +54,20 @@ class CmdBuffer {
   public:
 
     CmdBuffer ( size_t bufsize = DEFAULT_CMDBUFFER_SIZE );
-    CmdBuffer ( const std::string & cmd, size_t bufsize = DEFAULT_CMDBUFFER_SIZE )
+    CmdBuffer ( const std::string & cmd,
+                size_t bufsize = DEFAULT_CMDBUFFER_SIZE,
+                bool allowShell = false )
+        noexcept(false);
+    CmdBuffer ( const std::vector<std::string> & args,
+                size_t bufsize = DEFAULT_CMDBUFFER_SIZE )
         noexcept(false);
 
     virtual ~CmdBuffer();
 
 
-    bool         open              ( const std::string & cmd );
+    bool         open              ( const std::string & cmd,
+                                     bool allowShell = false );
+    bool         open              ( const std::vector<std::string> & args );
     int          close();
 
     bool         putLine           ( const std::string & line );
@@ -77,10 +85,14 @@ class CmdBuffer {
     char         getEOL() const;
     void         setEOL ( char eol );
 
+    static bool  hasShellMetachars ( const std::string & cmd );
+
+    
   private:
 
     StreamBuffer*              _cmdbuf;
     FILE*                      _file;
+    pid_t                      _pid;
     std::streamsize            _bufsize;
 
     std::string                _cmd;
